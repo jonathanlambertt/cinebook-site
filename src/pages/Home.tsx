@@ -1,0 +1,43 @@
+import { Heart, NotebookPen, Users } from "lucide-react";
+import { Footer } from "../components/Footer.tsx";
+import { PhoneFrame } from "../components/PhoneFrame.tsx";
+import { Wordmark } from "../components/Wordmark.tsx";
+
+// The same lines as the app's landing screen (app/index.tsx).
+const FEATURES = [
+	{ text: "Log every movie you see", Icon: NotebookPen },
+	{ text: "Rate them from 1 to 10", Icon: Heart },
+	{ text: "See what friends watch", Icon: Users },
+] as const;
+
+export function Home() {
+	return (
+		<div className="vignette flex min-h-dvh flex-col text-zinc-900 dark:text-zinc-50">
+			<main className="mx-auto grid w-full max-w-5xl flex-1 items-center gap-14 px-6 py-14 md:grid-cols-2 md:gap-10 md:px-12 lg:px-20">
+				<div className="text-center md:text-left">
+					<h1>
+						<Wordmark height={44} className="mx-auto block md:mx-0" />
+					</h1>
+					<p className="mt-6 text-lg text-zinc-600 dark:text-zinc-400">
+						Rate, log, and share your movie taste with friends.
+					</p>
+					<ul className="mt-8 inline-flex flex-col gap-4 text-left">
+						{FEATURES.map(({ text, Icon }) => (
+							<li key={text} className="flex items-center gap-3">
+								<Icon aria-hidden size={22} />
+								<span>{text}</span>
+							</li>
+						))}
+					</ul>
+					<p className="mt-10">
+						<span className="inline-block rounded-full border border-zinc-300 px-4 py-1.5 text-sm font-medium text-zinc-700 dark:border-zinc-700 dark:text-zinc-300">
+							Coming soon
+						</span>
+					</p>
+				</div>
+				<PhoneFrame />
+			</main>
+			<Footer />
+		</div>
+	);
+}

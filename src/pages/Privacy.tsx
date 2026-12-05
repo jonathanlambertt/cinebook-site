@@ -1,0 +1,156 @@
+import { SUPPORT_EMAIL } from "../components/Footer.tsx";
+import { H2, LegalPage, Ul } from "../components/LegalPage.tsx";
+
+export function Privacy() {
+	return (
+		<LegalPage title="Privacy Policy" updated="December 4, 2026">
+			<p>
+				Cinebook is a social movie logging app, made and run by Augment
+				Software, LLC ("we", "us"). This policy explains what we collect when
+				you use the Cinebook app or this website (cinebook.app), what we do with
+				it, and the choices you have.
+			</p>
+
+			<H2>What we collect</H2>
+			<Ul>
+				<li>
+					<strong>Your account.</strong> Your email address, a password (which
+					our sign-in provider stores in scrambled form, so we can't read it),
+					and a display name. If you use Sign in with Apple, we get the email
+					address Apple gives us, which may be Apple's private relay address,
+					and the first time you sign in, your name if you share it.
+				</li>
+				<li>
+					<strong>Your profile.</strong> Your username and short bio, if you add
+					them.
+				</li>
+				<li>
+					<strong>What you do in the app.</strong> The movies you log, with the
+					date you watched them, your rating, whether it was a rewatch and any
+					review you write; your ratings; your watchlist; and who you follow and
+					who follows you.
+				</li>
+				<li>
+					<strong>Usage information.</strong> We use Mixpanel, an analytics
+					service, to see how the app is used. It receives a random user ID (a
+					random device ID before you sign in), and events such as opening the
+					app, the screens you view, and the movies you view, log, rate or add
+					to your watchlist, with each movie's ID and title. It also receives
+					your device type, operating system and app version, and may work out
+					roughly where you are, such as your country, from your IP address. We
+					never send your email, name, search text or reviews to Mixpanel.
+				</li>
+				<li>
+					<strong>Movie searches.</strong> What you type to search for a movie
+					is sent to our server, and on to TMDB, to get results. We don't use it
+					for analytics.
+				</li>
+				<li>
+					<strong>This website.</strong> The website's host, Vercel, may log
+					visitors' IP addresses. The website sets no cookies and has no
+					analytics or advertising.
+				</li>
+			</Ul>
+
+			<H2>How we use it</H2>
+			<p>
+				To run the app and your account, to show your activity to other people
+				as described below, to keep the service secure, to understand and
+				improve how Cinebook is used, and to answer you when you contact us. We
+				don't sell your personal information, we don't show ads, and we don't
+				track you across other companies' apps or websites.
+			</p>
+
+			<H2>What other people see</H2>
+			<p>
+				Cinebook is social. Your display name, username, bio, logged movies,
+				ratings, reviews, watchlist, and who you follow and who follows you can
+				be seen by other people who are signed in to Cinebook. People who aren't
+				signed in can't see them. Don't put anything in your profile or reviews
+				that you want to keep private.
+			</p>
+
+			<H2>Who we share it with</H2>
+			<p>
+				We use these companies to run Cinebook, and they handle your information
+				only to provide their service to us:
+			</p>
+			<Ul>
+				<li>Supabase: our database, sign-in and server hosting.</li>
+				<li>Mixpanel: usage analytics.</li>
+				<li>
+					TMDB: the movie information and images, and your movie searches.
+				</li>
+				<li>Apple: Sign in with Apple, if you use it.</li>
+				<li>Vercel: hosting for this website.</li>
+			</Ul>
+			<p>
+				We may also share information if the law requires it, to protect
+				people's safety or our rights, or as part of a sale or merger of our
+				business.
+			</p>
+
+			<H2>Keeping and deleting your information</H2>
+			<p>
+				We keep your information while you have an account. To delete your
+				account, open Settings in the app and choose Delete account. That
+				deletes your account and everything in it, including your profile, logs,
+				ratings, watchlist and follows, and it can't be undone. Copies in our
+				hosting provider's backups are removed on its normal schedule.
+			</p>
+			<p>
+				Usage events in Mixpanel carry only a random ID, so deleting your
+				account doesn't remove them. To have them deleted too, email us at{" "}
+				<a className="underline" href={`mailto:${SUPPORT_EMAIL}`}>
+					{SUPPORT_EMAIL}
+				</a>
+				.
+			</p>
+
+			<H2>Your choices and rights</H2>
+			<p>
+				You can see and edit your profile in the app. You can ask us for a copy
+				of your information, to correct it, or to delete it, by emailing us.
+				Depending on where you live, you may have more rights under your local
+				law, such as objecting to how we use your information, and we'll respect
+				them. We'll reply within a reasonable time.
+			</p>
+
+			<H2>Children</H2>
+			<p>
+				Cinebook is for people 13 and older. We don't knowingly collect
+				information from anyone younger. If you think a child has given us
+				information, email us and we'll delete it.
+			</p>
+
+			<H2>Where your information is stored</H2>
+			<p>
+				Our providers may store and process your information in the United
+				States and other countries, which may have different privacy laws from
+				where you live.
+			</p>
+
+			<H2>Security</H2>
+			<p>
+				We use reasonable measures to protect your information, including
+				encrypted connections. No service is completely secure, so we can't
+				promise that it will never be accessed without permission.
+			</p>
+
+			<H2>Changes to this policy</H2>
+			<p>
+				If we change this policy, we'll post the new version here and update the
+				date at the top. If a change is significant, we'll tell you in the app.
+			</p>
+
+			<H2>Contact us</H2>
+			<p>
+				Augment Software, LLC
+				<br />
+				<a className="underline" href={`mailto:${SUPPORT_EMAIL}`}>
+					{SUPPORT_EMAIL}
+				</a>
+			</p>
+		</LegalPage>
+	);
+}
