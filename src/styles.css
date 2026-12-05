@@ -7,8 +7,10 @@
     sans-serif;
 }
 
+/* The site is dark only, like the app's landing screen. */
 html {
-  color-scheme: light dark;
+  color-scheme: dark;
+  background-color: --theme(--color-zinc-950);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -16,22 +18,65 @@ html {
 /* The app's landing screen: clear in the middle, darker toward the edges, like
    a cinema screen. Colors match `vignette` in the app's constants/theme.ts. */
 .vignette {
-  background-color: --theme(--color-zinc-50);
+  background-color: --theme(--color-zinc-950);
   background-image: radial-gradient(
     ellipse at 50% 40%,
-    --theme(--color-zinc-50) 40%,
-    --theme(--color-zinc-300)
+    --theme(--color-zinc-900) 20%,
+    --theme(--color-zinc-950)
   );
   background-repeat: no-repeat;
 }
 
-@media (prefers-color-scheme: dark) {
-  .vignette {
-    background-color: --theme(--color-zinc-950);
-    background-image: radial-gradient(
-      ellipse at 50% 40%,
-      --theme(--color-zinc-900) 20%,
-      --theme(--color-zinc-950)
-    );
+/* The phone cycles through app screens with a crossfade, in CSS alone since the
+   site ships no JavaScript. The Search screenshot is the bottom layer and never
+   fades, so it is what you see first and what each loop returns to. Each movie
+   screen fades in over the one beneath it and holds; the last one fades out to
+   reveal Search again. One loop is 18s: three 6s slots, 0.8s (4.44%) fades.
+   Keep the percentages in step if you change the duration or add a screen. */
+.phone-slide {
+  opacity: 0;
+}
+
+.phone-slide-1 {
+  animation: phone-slide-1 18s ease-in-out infinite;
+}
+
+.phone-slide-2 {
+  animation: phone-slide-2 18s ease-in-out infinite;
+}
+
+@keyframes phone-slide-1 {
+  0%,
+  33.33% {
+    opacity: 0;
+  }
+  37.77%,
+  71.11% {
+    opacity: 1;
+  }
+  /* Hidden for good once slide 2 is fully on top of it. */
+  71.12%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes phone-slide-2 {
+  0%,
+  66.66% {
+    opacity: 0;
+  }
+  71.1%,
+  95.55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-slide {
+    animation: none;
   }
 }

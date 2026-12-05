@@ -1,11 +1,11 @@
 const linkClass =
-	"transition-colors hover:text-zinc-900 focus-visible:text-zinc-900 dark:hover:text-zinc-50 dark:focus-visible:text-zinc-50";
+	"transition-colors hover:text-zinc-50 focus-visible:text-zinc-50";
 
 export const SUPPORT_EMAIL = "support@cinebook.app";
 
 export function Footer() {
 	return (
-		<footer className="border-t border-zinc-200 text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
+		<footer className="border-t border-zinc-800 text-sm text-zinc-400">
 			<div className="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-8 md:px-12 lg:px-20">
 				<div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 					<p>© {new Date().getFullYear()} Augment Software, LLC</p>
@@ -37,8 +37,7 @@ export function Footer() {
 						/>
 					</a>
 					<p className="text-xs text-zinc-500">
-						This product uses TMDB and the TMDB APIs but is not endorsed,
-						certified, or otherwise approved by TMDB.
+						Cinebook uses the TMDB API but is not endorsed or certified by TMDB.
 					</p>
 				</div>
 			</div>

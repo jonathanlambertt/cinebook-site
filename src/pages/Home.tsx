@@ -12,13 +12,13 @@ const FEATURES = [
 
 export function Home() {
 	return (
-		<div className="vignette flex min-h-dvh flex-col text-zinc-900 dark:text-zinc-50">
-			<main className="mx-auto grid w-full max-w-5xl flex-1 items-center gap-14 px-6 py-14 md:grid-cols-2 md:gap-10 md:px-12 lg:px-20">
+		<div className="vignette flex min-h-dvh flex-col text-zinc-50">
+			<main className="mx-auto grid w-full max-w-5xl flex-1 items-center gap-14 px-6 py-14 md:grid-cols-2 md:py-8 md:gap-10 md:px-12 lg:px-20">
 				<div className="text-center md:text-left">
 					<h1>
 						<Wordmark height={44} className="mx-auto block md:mx-0" />
 					</h1>
-					<p className="mt-6 text-lg text-zinc-600 dark:text-zinc-400">
+					<p className="mt-6 text-lg text-zinc-400">
 						Rate, log, and share your movie taste with friends.
 					</p>
 					<ul className="mt-8 inline-flex flex-col gap-4 text-left">
@@ -30,7 +30,7 @@ export function Home() {
 						))}
 					</ul>
 					<p className="mt-10">
-						<span className="inline-block rounded-full border border-zinc-300 px-4 py-1.5 text-sm font-medium text-zinc-700 dark:border-zinc-700 dark:text-zinc-300">
+						<span className="inline-block rounded-full border border-zinc-700 px-4 py-1.5 text-sm font-medium text-zinc-300">
 							Coming soon
 						</span>
 					</p>
