@@ -30,8 +30,12 @@ export function Home() {
 						))}
 					</ul>
 					<p className="mt-10">
-						<span className="inline-block rounded-full border border-zinc-700 px-4 py-1.5 text-sm font-medium text-zinc-300">
-							Coming soon
+						<span className="inline-flex items-center gap-2.5 rounded-full border border-zinc-600 px-6 py-2.5 text-base font-medium text-zinc-100 shadow-lg shadow-black/50">
+							<span
+								aria-hidden
+								className="status-dot size-2 rounded-full bg-zinc-50"
+							/>
+							Coming soon to iPhone
 						</span>
 					</p>
 				</div>
