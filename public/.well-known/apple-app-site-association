@@ -1,0 +1,15 @@
+{
+	"applinks": {
+		"details": [
+			{
+				"appIDs": ["TQJ85WW2P4.app.cinebook"],
+				"components": [
+					{
+						"/": "/@*",
+						"comment": "Profile links, e.g. /@jon. The app's +native-intent opens them."
+					}
+				]
+			}
+		]
+	}
+}

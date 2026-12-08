@@ -1,7 +1,7 @@
 # cinebook-site
 
 The website for [Cinebook](https://cinebook.app), made by Augment Software, LLC: a "coming soon" page,
-a privacy policy and terms of service.
+a privacy policy, terms of service, a beta page and profile links (`/@username`).
 
 Vite · React 19 · Tailwind v4 · TypeScript · Biome. Static pages with no JavaScript.
 

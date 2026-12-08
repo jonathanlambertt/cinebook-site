@@ -3,7 +3,7 @@ import { H2, LegalPage, Ul } from "../components/LegalPage.tsx";
 
 export function Privacy() {
 	return (
-		<LegalPage title="Privacy Policy" updated="December 4, 2026">
+		<LegalPage title="Privacy Policy" updated="December 8, 2026">
 			<p>
 				Cinebook is a social movie logging app, made and run by Augment
 				Software, LLC ("we", "us"). This policy explains what we collect when
@@ -66,7 +66,10 @@ export function Privacy() {
 				Cinebook is social. Your display name, username, bio, logged movies,
 				ratings, reviews, watchlist, and who you follow and who follows you can
 				be seen by other people who are signed in to Cinebook. People who aren't
-				signed in can't see them. Don't put anything in your profile or reviews
+				signed in can't see them, with one exception: once you choose a
+				username, anyone with your profile link (cinebook.app/@username) can see
+				your display name and username, on this website and in the link's
+				preview when it's shared. Don't put anything in your profile or reviews
 				that you want to keep private.
 			</p>
 

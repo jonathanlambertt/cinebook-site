@@ -6,8 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 The website for Cinebook, a social movie logging app (the app is in the separate `cinebook` repo). It
 belongs to **Augment Software, LLC** and is served at **cinebook.app** (cinebookapp.com redirects to it)
-on Vercel. Three static pages: a "coming soon" home page with an iPhone showing an app screenshot,
-`/privacy` and `/terms`.
+on Vercel. Static pages: a "coming soon" home page with an iPhone showing an app screenshot,
+`/privacy`, `/terms` and `/beta`, plus profile links (`/@username`, below).
 
 ## Commands
 
@@ -27,11 +27,27 @@ Run `pnpm typecheck` and `pnpm check` before declaring a task done.
 
 - Vite + React 19 + Tailwind v4 + strict TypeScript + Biome. **No JavaScript is shipped**: each page
   is a React component in `src/pages/` that `vite.config.ts` renders to plain HTML (`prerender` plugin)
-  into the matching `index.html`, `privacy.html` or `terms.html` at the repo root. Add a page by adding
-  its component, its HTML file, an entry in `pages` and one in `build.rollupOptions.input`. Keep the
+  into the matching HTML file at the repo root (`index`, `privacy`, `terms`, `beta`,
+  `profile-template`). Add a page by adding its component, its HTML file, an entry in `pages` (and in
+  `CLEAN_URLS` for the dev server) and one in `build.rollupOptions.input`. Keep the
   pages free of state and effects, since nothing hydrates them.
 - Imports of local `.tsx` files carry the extension, because Vite loads its config natively.
 - `vercel.json` turns on `cleanUrls`, so `/privacy` serves `privacy.html`.
+- **Profile links.** The app shares `https://cinebook.app/@username`. With the app installed, iOS opens
+  it there: `public/.well-known/apple-app-site-association` (served as `application/json` by a
+  `headers` rule in `vercel.json`; it must stay a 200 with no redirect) claims `/@*` for
+  `TQJ85WW2P4.app.cinebook`, and the app lists `applinks:cinebook.app`. Otherwise a `vercel.json`
+  rewrite sends it to the one serverless function, `api/profile.ts`. That looks the username up
+  with Supabase's `profile_preview` database function (the only thing the publishable key can read
+  signed out: the display name and username), then fills them, HTML-escaped, into
+  `profile-template.html`, the `Beta` page prerendered with placeholders (`PROFILE_PLACEHOLDERS`).
+  An unknown username gets `/beta` with a 404. The function fetches both pages from its own
+  deployment, since the stylesheet's file name has a hash. `pnpm dev` doesn't run the function: try
+  it on a preview deployment.
+- **Environment variables** (Vercel, or `.env.local`): `TESTFLIGHT_URL`, where "Get the beta" goes,
+  read when the site is built (so redeploy after changing it; production builds fail without it;
+  swap in the App Store link at launch), and `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`, the app's
+  production Supabase project, read by the function at runtime.
 - The look comes from the app's `constants/theme.ts`: the Tailwind zinc ramp, Figtree (self-hosted with
   `@fontsource-variable/figtree`, so visitors never contact Google), and the landing screen's vignette
   (`.vignette` in `src/styles.css`). The site is dark only (`color-scheme: dark`, no `dark:` variants). The app
@@ -55,4 +71,7 @@ Run `pnpm typecheck` and `pnpm check` before declaring a task done.
 - TMDB's terms require its notice and its logo (both in `Footer`; the logo is `public/tmdb.svg`, and must
   stay less prominent than Cinebook's own branding), and don't permit commercial use without a separate
   agreement with TMDB.
+- Profile pages are `noindex`: people chose a username for friends, not search engines. `/beta` is
+  `noindex` too while the TestFlight beta has a tester limit, so strangers don't fill it; remove that
+  at App Store launch.
 - The site sets no cookies and runs no analytics. Don't add either without updating the privacy policy.
