@@ -3,7 +3,7 @@ import { H2, LegalPage, Ul } from "../components/LegalPage.tsx";
 
 export function Privacy() {
 	return (
-		<LegalPage title="Privacy Policy" updated="December 8, 2026">
+		<LegalPage title="Privacy Policy" updated="December 9, 2026">
 			<p>
 				Cinebook is a social movie logging app, made and run by Augment
 				Software, LLC ("we", "us"). This policy explains what we collect when
@@ -29,6 +29,10 @@ export function Privacy() {
 					date you watched them, your rating, whether it was a rewatch and any
 					review you write; your ratings; your watchlist; and who you follow and
 					who follows you.
+				</li>
+				<li>
+					<strong>Who invited you.</strong> If you open someone's profile link
+					and then create an account, we record that they invited you.
 				</li>
 				<li>
 					<strong>Usage information.</strong> We use Mixpanel, an analytics
@@ -69,8 +73,9 @@ export function Privacy() {
 				signed in can't see them, with one exception: once you choose a
 				username, anyone with your profile link (cinebook.app/@username) can see
 				your display name and username, on this website and in the link's
-				preview when it's shared. Don't put anything in your profile or reviews
-				that you want to keep private.
+				preview when it's shared. If you join through someone's profile link,
+				they're told that you joined. Don't put anything in your profile or
+				reviews that you want to keep private.
 			</p>
 
 			<H2>Who we share it with</H2>
@@ -98,8 +103,8 @@ export function Privacy() {
 				We keep your information while you have an account. To delete your
 				account, open Settings in the app and choose Delete account. That
 				deletes your account and everything in it, including your profile, logs,
-				ratings, watchlist and follows, and it can't be undone. Copies in our
-				hosting provider's backups are removed on its normal schedule.
+				ratings, watchlist, follows and invites, and it can't be undone. Copies
+				in our hosting provider's backups are removed on its normal schedule.
 			</p>
 			<p>
 				Usage events in Mixpanel carry only a random ID, so deleting your

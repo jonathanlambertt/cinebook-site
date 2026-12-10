@@ -1,12 +1,13 @@
-import { Heart, NotebookPen, Users } from "lucide-react";
+import { NotebookPen, Star, Users } from "lucide-react";
 import { Footer } from "../components/Footer.tsx";
 import { PhoneFrame } from "../components/PhoneFrame.tsx";
 import { Wordmark } from "../components/Wordmark.tsx";
 
-// The same lines as the app's landing screen (app/index.tsx).
+// The app's landing screen (app/index.tsx) used to show these lines. Keep the
+// icons in step with the app's: a rating is a star.
 const FEATURES = [
 	{ text: "Log every movie you see", Icon: NotebookPen },
-	{ text: "Rate them from 1 to 10", Icon: Heart },
+	{ text: "Rate them from 1 to 10", Icon: Star },
 	{ text: "See what friends watch", Icon: Users },
 ] as const;
 
