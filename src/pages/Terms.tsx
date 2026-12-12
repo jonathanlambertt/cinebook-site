@@ -3,7 +3,7 @@ import { H2, LegalPage, Ul } from "../components/LegalPage.tsx";
 
 export function Terms() {
 	return (
-		<LegalPage title="Terms of Service" updated="December 4, 2026">
+		<LegalPage title="Terms of Service" updated="December 11, 2026">
 			<p>
 				These terms are an agreement between you and Augment Software, LLC
 				("we", "us") about your use of the Cinebook app and website
@@ -43,7 +43,10 @@ export function Terms() {
 			</p>
 
 			<H2>Rules</H2>
-			<p>Please don't use Cinebook to:</p>
+			<p>
+				There is no tolerance on Cinebook for objectionable content or abusive
+				users. Don't use Cinebook to:
+			</p>
 			<Ul>
 				<li>break the law or anyone's rights;</li>
 				<li>
@@ -66,16 +69,26 @@ export function Terms() {
 				</li>
 			</Ul>
 
-			<H2>Reporting and enforcement</H2>
+			<H2>Reporting, blocking and enforcement</H2>
 			<p>
-				If you see content or behaviour that breaks these rules, email us at{" "}
+				If someone breaks these rules, report them from their profile in the app
+				(the ••• button, then Report), or email us at{" "}
 				<a className="underline" href={`mailto:${SUPPORT_EMAIL}`}>
 					{SUPPORT_EMAIL}
 				</a>{" "}
-				and tell us who and what. We may remove content, and suspend or close
-				accounts, that we reasonably believe break these terms or harm others,
-				and we'll do it without notice when we need to act quickly. We don't
-				promise to review everything people post.
+				and tell us who and what. You can also block anyone from the same menu,
+				which hides the two of you from each other. Our{" "}
+				<a className="underline" href="/support">
+					Support
+				</a>{" "}
+				page explains both.
+			</p>
+			<p>
+				We review reports within 24 hours. When content or an account breaks
+				these terms, we remove the content and may suspend or close the account
+				of whoever posted it, without notice when we need to act quickly. We may
+				also act on things we find ourselves, but we don't promise to review
+				everything people post.
 			</p>
 
 			<H2>Movie information</H2>

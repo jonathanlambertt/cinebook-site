@@ -1,5 +1,5 @@
 import { Footer } from "../components/Footer.tsx";
-import { Wordmark } from "../components/Wordmark.tsx";
+import { Logo } from "../components/Logo.tsx";
 
 /** Whose profile link was opened. */
 export type Person = {
@@ -28,7 +28,7 @@ export function Beta({ betaUrl, person }: BetaProps) {
 		<div className="vignette flex min-h-dvh flex-col text-zinc-50">
 			<header className="mx-auto w-full max-w-md px-6 pt-10 text-center">
 				<a href="/" className="inline-block">
-					<Wordmark height={26} />
+					<Logo height={22} />
 				</a>
 			</header>
 			<main className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center px-6 py-14 text-center">

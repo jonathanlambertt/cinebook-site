@@ -16,6 +16,9 @@ export function Footer() {
 						<a href="/terms" className={linkClass}>
 							Terms
 						</a>
+						<a href="/support" className={linkClass}>
+							Support
+						</a>
 						<a href={`mailto:${SUPPORT_EMAIL}`} className={linkClass}>
 							{SUPPORT_EMAIL}
 						</a>

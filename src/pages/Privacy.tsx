@@ -3,7 +3,7 @@ import { H2, LegalPage, Ul } from "../components/LegalPage.tsx";
 
 export function Privacy() {
 	return (
-		<LegalPage title="Privacy Policy" updated="December 9, 2026">
+		<LegalPage title="Privacy Policy" updated="December 11, 2026">
 			<p>
 				Cinebook is a social movie logging app, made and run by Augment
 				Software, LLC ("we", "us"). This policy explains what we collect when
@@ -31,6 +31,12 @@ export function Privacy() {
 					who follows you.
 				</li>
 				<li>
+					<strong>Reports and blocks.</strong> If you report someone, we keep
+					who you reported, the reason you chose, anything you wrote, and that
+					the report came from you, so we can review it. If you block someone,
+					we keep that you blocked them.
+				</li>
+				<li>
 					<strong>Who invited you.</strong> If you open someone's profile link
 					and then create an account, we record that they invited you.
 				</li>
@@ -38,11 +44,13 @@ export function Privacy() {
 					<strong>Usage information.</strong> We use Mixpanel, an analytics
 					service, to see how the app is used. It receives a random user ID (a
 					random device ID before you sign in), and events such as opening the
-					app, the screens you view, and the movies you view, log, rate or add
-					to your watchlist, with each movie's ID and title. It also receives
-					your device type, operating system and app version, and may work out
-					roughly where you are, such as your country, from your IP address. We
-					never send your email, name, search text or reviews to Mixpanel.
+					app, the screens you view, the movies you view, log, rate or add to
+					your watchlist, with each movie's ID and title, and when you report
+					(with the reason you chose), block or unblock someone. It also
+					receives your device type, operating system and app version, and may
+					work out roughly where you are, such as your country, from your IP
+					address. We never send your email, name, search text, reviews or what
+					you write in a report to Mixpanel.
 				</li>
 				<li>
 					<strong>Movie searches.</strong> What you type to search for a movie
@@ -74,8 +82,10 @@ export function Privacy() {
 				username, anyone with your profile link (cinebook.app/@username) can see
 				your display name and username, on this website and in the link's
 				preview when it's shared. If you join through someone's profile link,
-				they're told that you joined. Don't put anything in your profile or
-				reviews that you want to keep private.
+				they're told that you joined. If you block someone, or they block you,
+				neither of you can see the other's profile or activity. Nobody is told
+				that they were blocked or reported, or who reported them. Don't put
+				anything in your profile or reviews that you want to keep private.
 			</p>
 
 			<H2>Who we share it with</H2>
@@ -103,8 +113,10 @@ export function Privacy() {
 				We keep your information while you have an account. To delete your
 				account, open Settings in the app and choose Delete account. That
 				deletes your account and everything in it, including your profile, logs,
-				ratings, watchlist, follows and invites, and it can't be undone. Copies
-				in our hosting provider's backups are removed on its normal schedule.
+				ratings, watchlist, follows, invites, blocks and the reports you've
+				made, and it can't be undone. Reports others made about you are deleted
+				with your account too. Copies in our hosting provider's backups are
+				removed on its normal schedule.
 			</p>
 			<p>
 				Usage events in Mixpanel carry only a random ID, so deleting your

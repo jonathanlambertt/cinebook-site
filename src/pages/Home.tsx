@@ -1,7 +1,7 @@
 import { NotebookPen, Star, Users } from "lucide-react";
 import { Footer } from "../components/Footer.tsx";
+import { Logo } from "../components/Logo.tsx";
 import { PhoneFrame } from "../components/PhoneFrame.tsx";
-import { Wordmark } from "../components/Wordmark.tsx";
 
 // The app's landing screen (app/index.tsx) used to show these lines. Keep the
 // icons in step with the app's: a rating is a star.
@@ -16,8 +16,8 @@ export function Home() {
 		<div className="vignette flex min-h-dvh flex-col text-zinc-50">
 			<main className="mx-auto grid w-full max-w-5xl flex-1 items-center gap-14 px-6 py-14 md:grid-cols-2 md:py-8 md:gap-10 md:px-12 lg:px-20">
 				<div className="text-center md:text-left">
-					<h1>
-						<Wordmark height={44} className="mx-auto block md:mx-0" />
+					<h1 className="flex justify-center md:justify-start">
+						<Logo height={36} />
 					</h1>
 					<p className="mt-6 text-lg text-zinc-400">
 						Rate, log, and share your movie taste with friends.
@@ -40,7 +40,9 @@ export function Home() {
 						</span>
 					</p>
 				</div>
-				<PhoneFrame />
+				<div className="md:order-first">
+					<PhoneFrame />
+				</div>
 			</main>
 			<Footer />
 		</div>

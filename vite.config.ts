@@ -8,10 +8,12 @@ import { PROFILE_PLACEHOLDERS } from "./api/profile.ts";
 import { Beta } from "./src/pages/Beta.tsx";
 import { Home } from "./src/pages/Home.tsx";
 import { Privacy } from "./src/pages/Privacy.tsx";
+import { Support } from "./src/pages/Support.tsx";
 import { Terms } from "./src/pages/Terms.tsx";
 
-// The static pages: the home page, /privacy, /terms, /beta, and the template
-// that api/profile.ts fills in for profile links (cinebook.app/@username).
+// The static pages: the home page, /privacy, /terms, /support, /beta, and the
+// template that api/profile.ts fills in for profile links
+// (cinebook.app/@username).
 // Each is a React component that's rendered to plain HTML as the page is built
 // or served, so the site ships no JavaScript. vercel.json serves them without
 // the .html.
@@ -20,6 +22,7 @@ function pages(betaUrl: string): Record<string, ReactElement> {
 		"/index.html": createElement(Home),
 		"/privacy.html": createElement(Privacy),
 		"/terms.html": createElement(Terms),
+		"/support.html": createElement(Support),
 		"/beta.html": createElement(Beta, { betaUrl }),
 		"/profile-template.html": createElement(Beta, {
 			betaUrl,
@@ -32,6 +35,7 @@ function pages(betaUrl: string): Record<string, ReactElement> {
 const CLEAN_URLS = new Set([
 	"/privacy",
 	"/terms",
+	"/support",
 	"/beta",
 	"/profile-template",
 ]);
@@ -83,6 +87,7 @@ export default defineConfig(({ mode }) => ({
 				index: resolve(import.meta.dirname, "index.html"),
 				privacy: resolve(import.meta.dirname, "privacy.html"),
 				terms: resolve(import.meta.dirname, "terms.html"),
+				support: resolve(import.meta.dirname, "support.html"),
 				beta: resolve(import.meta.dirname, "beta.html"),
 				"profile-template": resolve(
 					import.meta.dirname,

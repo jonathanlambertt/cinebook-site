@@ -7,7 +7,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 The website for Cinebook, a social movie logging app (the app is in the separate `cinebook` repo). It
 belongs to **Augment Software, LLC** and is served at **cinebook.app** (cinebookapp.com redirects to it)
 on Vercel. Static pages: a "coming soon" home page with an iPhone showing an app screenshot,
-`/privacy`, `/terms` and `/beta`, plus profile links (`/@username`, below).
+`/privacy`, `/terms`, `/support` (the App Store's Support URL: contact, reporting, blocking, deleting
+an account) and `/beta`, plus profile links (`/@username`, below).
 
 ## Commands
 
@@ -27,7 +28,7 @@ Run `pnpm typecheck` and `pnpm check` before declaring a task done.
 
 - Vite + React 19 + Tailwind v4 + strict TypeScript + Biome. **No JavaScript is shipped**: each page
   is a React component in `src/pages/` that `vite.config.ts` renders to plain HTML (`prerender` plugin)
-  into the matching HTML file at the repo root (`index`, `privacy`, `terms`, `beta`,
+  into the matching HTML file at the repo root (`index`, `privacy`, `terms`, `support`, `beta`,
   `profile-template`). Add a page by adding its component, its HTML file, an entry in `pages` (and in
   `CLEAN_URLS` for the dev server) and one in `build.rollupOptions.input`. Keep the
   pages free of state and effects, since nothing hydrates them.
@@ -64,8 +65,11 @@ Run `pnpm typecheck` and `pnpm check` before declaring a task done.
 ## Rules
 
 - **Never add the Vadelma font** (a commercial font) to this repo. The wordmark is the SVG outline in
-  `src/components/Wordmark.tsx`, copied from the app. `.gitignore` blocks font files.
-- The privacy policy and terms must stay true to the app. When the app starts collecting something new,
+  `src/components/Wordmark.tsx`, copied from the app. `.gitignore` blocks font files. `Logo` puts it
+  beside the app icon (`public/favicon.png`, the app's `icon.png` at 192 px).
+- The privacy policy, terms and support page must stay true to the app. The terms' zero-tolerance
+  clause and the in-app reporting and blocking they describe are what the App Store requires of apps
+  with user content (Guideline 1.2): keep them. When the app starts collecting something new,
   or a provider changes, update `src/pages/Privacy.tsx` and its "Last updated" date. They're drafts that a
   lawyer should review.
 - TMDB's terms require its notice and its logo (both in `Footer`; the logo is `public/tmdb.svg`, and must
