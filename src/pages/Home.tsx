@@ -1,4 +1,5 @@
 import { NotebookPen, Star, Users } from "lucide-react";
+import { AppStoreBadge } from "../components/AppStoreBadge.tsx";
 import { Footer } from "../components/Footer.tsx";
 import { Logo } from "../components/Logo.tsx";
 import { PhoneFrame } from "../components/PhoneFrame.tsx";
@@ -31,13 +32,7 @@ export function Home() {
 						))}
 					</ul>
 					<p className="mt-10">
-						<span className="inline-flex items-center gap-2.5 rounded-full border border-zinc-600 px-6 py-2.5 text-base font-medium text-zinc-100 shadow-lg shadow-black/50">
-							<span
-								aria-hidden
-								className="status-dot size-2 rounded-full bg-zinc-50"
-							/>
-							Coming soon to iPhone
-						</span>
+						<AppStoreBadge />
 					</p>
 				</div>
 				<div className="md:order-first">

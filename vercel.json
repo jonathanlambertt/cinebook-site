@@ -1,6 +1,9 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/beta", "destination": "/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/@:username", "destination": "/api/profile?username=:username" }
   ],

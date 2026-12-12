@@ -6,7 +6,8 @@
  * Looks the username up in Supabase, through the `profile_preview` database
  * function: the one thing the publishable key can read without signing in,
  * which gives only the name. Then fills the name into the prerendered
- * profile-template page. A username no one has gets the plain /beta page.
+ * profile-template page. A username no one has gets the home page, which
+ * links to the App Store too.
  *
  * The pages are fetched from this deployment, since their stylesheet's name
  * changes with each build.
@@ -35,14 +36,14 @@ export async function GET(request: Request): Promise<Response> {
 	try {
 		person = USERNAME_PATTERN.test(username) ? await lookUp(username) : null;
 	} catch (error) {
-		// The beta page still gets them the app; don't let anyone cache it.
+		// The home page still gets them the app; don't let anyone cache it.
 		console.error("Profile lookup failed", error);
-		return html(await page(request, "/beta"), 200, "no-store");
+		return html(await page(request, "/"), 200, "no-store");
 	}
 
 	if (!person) {
 		return html(
-			await page(request, "/beta"),
+			await page(request, "/"),
 			404,
 			"public, s-maxage=60, stale-while-revalidate=600",
 		);
@@ -91,7 +92,7 @@ async function lookUp(username: string): Promise<Person | null> {
 // with a deployment, which starts new instances.
 const pages = new Map<string, Promise<string>>();
 
-/** A static page of this deployment, e.g. "/beta". */
+/** A static page of this deployment, e.g. "/" for the home page. */
 function page(request: Request, path: string): Promise<string> {
 	let cached = pages.get(path);
 	if (!cached) {

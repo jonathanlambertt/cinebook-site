@@ -6,9 +6,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 The website for Cinebook, a social movie logging app (the app is in the separate `cinebook` repo). It
 belongs to **Augment Software, LLC** and is served at **cinebook.app** (cinebookapp.com redirects to it)
-on Vercel. Static pages: a "coming soon" home page with an iPhone showing an app screenshot,
-`/privacy`, `/terms`, `/support` (the App Store's Support URL: contact, reporting, blocking, deleting
-an account) and `/beta`, plus profile links (`/@username`, below).
+on Vercel. Static pages: a home page with an iPhone showing an app screenshot and the App Store
+badge, `/privacy`, `/terms` and `/support` (the App Store's Support URL: contact, reporting, blocking,
+deleting an account), plus profile links (`/@username`, below). The app is on the App Store, in the
+United States only, as `APP_STORE_ID` in `src/links.ts`; `/beta`, the TestFlight page from before
+launch, redirects to the home page (`vercel.json`).
 
 ## Commands
 
@@ -28,7 +30,7 @@ Run `pnpm typecheck` and `pnpm check` before declaring a task done.
 
 - Vite + React 19 + Tailwind v4 + strict TypeScript + Biome. **No JavaScript is shipped**: each page
   is a React component in `src/pages/` that `vite.config.ts` renders to plain HTML (`prerender` plugin)
-  into the matching HTML file at the repo root (`index`, `privacy`, `terms`, `support`, `beta`,
+  into the matching HTML file at the repo root (`index`, `privacy`, `terms`, `support`,
   `profile-template`). Add a page by adding its component, its HTML file, an entry in `pages` (and in
   `CLEAN_URLS` for the dev server) and one in `build.rollupOptions.input`. Keep the
   pages free of state and effects, since nothing hydrates them.
@@ -41,14 +43,18 @@ Run `pnpm typecheck` and `pnpm check` before declaring a task done.
   rewrite sends it to the one serverless function, `api/profile.ts`. That looks the username up
   with Supabase's `profile_preview` database function (the only thing the publishable key can read
   signed out: the display name and username), then fills them, HTML-escaped, into
-  `profile-template.html`, the `Beta` page prerendered with placeholders (`PROFILE_PLACEHOLDERS`).
-  An unknown username gets `/beta` with a 404. The function fetches both pages from its own
+  `profile-template.html`, the `Profile` page prerendered with placeholders (`PROFILE_PLACEHOLDERS`).
+  An unknown username gets the home page with a 404. The function fetches both pages from its own
   deployment, since the stylesheet's file name has a hash. `pnpm dev` doesn't run the function: try
   it on a preview deployment.
-- **Environment variables** (Vercel, or `.env.local`): `TESTFLIGHT_URL`, where "Get the beta" goes,
-  read when the site is built (so redeploy after changing it; production builds fail without it;
-  swap in the App Store link at launch), and `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`, the app's
-  production Supabase project, read by the function at runtime.
+- **The App Store**: `AppStoreBadge` shows Apple's "Download on the App Store" badge
+  (`public/app-store-badge.svg`, unmodified, from Apple's marketing tools at
+  toolbox.marketingtools.apple.com), linking to `APP_STORE_URL`. The home and profile pages also
+  carry Safari's Smart App Banner (an `apple-itunes-app` meta tag, whose app ID repeats
+  `APP_STORE_ID`); on a profile page its Open button hands the app the profile link.
+- **Environment variables** (Vercel, or `.env.local`): `SUPABASE_URL` and
+  `SUPABASE_PUBLISHABLE_KEY`, the app's production Supabase project, read by the function at
+  runtime.
 - The look comes from the app's `constants/theme.ts`: the Tailwind zinc ramp, Figtree (self-hosted with
   `@fontsource-variable/figtree`, so visitors never contact Google), and the landing screen's vignette
   (`.vignette` in `src/styles.css`). The site is dark only (`color-scheme: dark`, no `dark:` variants). The app
@@ -60,7 +66,7 @@ Run `pnpm typecheck` and `pnpm check` before declaring a task done.
   `CYCLE_SCREENS` in `PhoneFrame` (currently off, so only Search shows); the Search screenshot is the bottom
   layer and never fades, so the phone always starts on it. From `md` up the phone's width is capped by the
   viewport height (the `2.107` is the frame's height/width ratio, `13rem` the footer plus page padding) so the
-  home page and its footer fit one laptop screen without scrolling; change the cap if either of those changes. `public/og.png` is the 1200×630 share image.
+  home page and its footer fit one laptop screen without scrolling; change the cap if either of those changes. `public/og.png` is the 1200×630 share image: the wordmark, the tagline, the App Store badge and the phone. To change it, render a temporary page built from the same components at 1200×630 in headless Chromium, and don't commit the page.
 
 ## Rules
 
@@ -75,7 +81,5 @@ Run `pnpm typecheck` and `pnpm check` before declaring a task done.
 - TMDB's terms require its notice and its logo (both in `Footer`; the logo is `public/tmdb.svg`, and must
   stay less prominent than Cinebook's own branding), and don't permit commercial use without a separate
   agreement with TMDB.
-- Profile pages are `noindex`: people chose a username for friends, not search engines. `/beta` is
-  `noindex` too while the TestFlight beta has a tester limit, so strangers don't fill it; remove that
-  at App Store launch.
+- Profile pages are `noindex`: people chose a username for friends, not search engines.
 - The site sets no cookies and runs no analytics. Don't add either without updating the privacy policy.
