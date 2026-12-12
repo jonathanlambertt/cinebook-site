@@ -47,9 +47,9 @@ export function Support() {
 
 			<H2>Trouble signing in</H2>
 			<p>
-				You can sign in with your email or your username. If you've forgotten
-				your password, email us from the address on your account and we'll help
-				you get back in.
+				You can sign in with your email or your username. If you signed up with
+				Apple, use Continue with Apple. If you've forgotten your password, email
+				us from the address on your account and we'll help you get back in.
 			</p>
 
 			<H2>Notifications</H2>

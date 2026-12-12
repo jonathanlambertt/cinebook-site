@@ -41,6 +41,12 @@ export function Privacy() {
 					and then create an account, we record that they invited you.
 				</li>
 				<li>
+					<strong>Push notifications.</strong> If you turn on notifications, we
+					keep a token for your device, which lets us send it notifications,
+					such as when someone follows you. We delete it when you sign out or
+					delete your account.
+				</li>
+				<li>
 					<strong>Usage information.</strong> We use Mixpanel, an analytics
 					service, to see how the app is used. It receives a random user ID (a
 					random device ID before you sign in), and events such as opening the
@@ -70,7 +76,9 @@ export function Privacy() {
 				as described below, to keep the service secure, to understand and
 				improve how Cinebook is used, and to answer you when you contact us. We
 				don't sell your personal information, we don't show ads, and we don't
-				track you across other companies' apps or websites.
+				track you across other companies' apps or websites. Because we don't
+				track you across them, we don't respond differently to "Do Not Track"
+				signals from your browser.
 			</p>
 
 			<H2>What other people see</H2>
@@ -99,6 +107,10 @@ export function Privacy() {
 				<li>
 					TMDB: the movie information and images, and your movie searches.
 				</li>
+				<li>
+					Expo: delivering push notifications, with Apple's push notification
+					service.
+				</li>
 				<li>Apple: Sign in with Apple, if you use it.</li>
 				<li>Vercel: hosting for this website.</li>
 			</Ul>
@@ -113,10 +125,11 @@ export function Privacy() {
 				We keep your information while you have an account. To delete your
 				account, open Settings in the app and choose Delete account. That
 				deletes your account and everything in it, including your profile, logs,
-				ratings, watchlist, follows, invites, blocks and the reports you've
-				made, and it can't be undone. Reports others made about you are deleted
-				with your account too. Copies in our hosting provider's backups are
-				removed on its normal schedule.
+				ratings, watchlist, follows, invites, blocks, push notification tokens
+				and the reports you've made, and it can't be undone. If you use Sign in
+				with Apple, it also disconnects Cinebook from your Apple ID. Reports
+				others made about you are deleted with your account too. Copies in our
+				hosting provider's backups are removed on its normal schedule.
 			</p>
 			<p>
 				Usage events in Mixpanel carry only a random ID, so deleting your
