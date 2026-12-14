@@ -5,10 +5,10 @@ export function Privacy() {
 	return (
 		<LegalPage title="Privacy Policy" updated="December 11, 2026">
 			<p>
-				Cinebook is a social movie diary, made and run by Augment
-				Software, LLC ("we", "us"). This policy explains what we collect when
-				you use the Cinebook app or this website (cinebook.app), what we do with
-				it, and the choices you have.
+				Cinebook is a social movie diary, made and run by Augment Software, LLC
+				("we", "us"). This policy explains what we collect when you use the
+				Cinebook app or this website (cinebook.app), what we do with it, and the
+				choices you have.
 			</p>
 
 			<H2>What we collect</H2>
