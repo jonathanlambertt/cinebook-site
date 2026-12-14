@@ -72,7 +72,9 @@ Run `pnpm typecheck` and `pnpm check` before declaring a task done.
 
 - **Never add the Vadelma font** (a commercial font) to this repo. The wordmark is the SVG outline in
   `src/components/Wordmark.tsx`, copied from the app. `.gitignore` blocks font files. `Logo` puts it
-  beside the app icon (`public/favicon.png`, the app's `icon.png` at 192 px).
+  beside the app icon (`public/favicon.png`, the app's `icon.png` at 192 px). The browser tab uses
+  `public/favicon-rounded.png`, the same image cut to `Logo`'s icon shape; `apple-touch-icon` stays
+  square, since iOS rounds it itself. Regenerate the rounded one if the icon changes.
 - The privacy policy, terms and support page must stay true to the app. The terms' zero-tolerance
   clause and the in-app reporting and blocking they describe are what the App Store requires of apps
   with user content (Guideline 1.2): keep them. When the app starts collecting something new,
