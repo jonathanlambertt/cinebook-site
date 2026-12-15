@@ -66,7 +66,7 @@ Run `pnpm typecheck` and `pnpm check` before declaring a task done.
   `CYCLE_SCREENS` in `PhoneFrame` (currently off, so only Search shows); the Search screenshot is the bottom
   layer and never fades, so the phone always starts on it. From `md` up the phone's width is capped by the
   viewport height (the `2.107` is the frame's height/width ratio, `13rem` the footer plus page padding) so the
-  home page and its footer fit one laptop screen without scrolling; change the cap if either of those changes. `public/og.png` is the 1200×630 share image: the wordmark, the tagline, the App Store badge and the phone. To change it, render a temporary page built from the same components at 1200×630 in headless Chromium, and don't commit the page.
+  home page and its footer fit one laptop screen without scrolling; change the cap if either of those changes. `public/og.png` is the 1200×630 share image: the wordmark, the tagline, the App Store badge and the phone. To change it, render a temporary page built from the same components at 1200×630 in headless Chromium, and don't commit the page. Then bump the `?v=` on its `og:image` URL in every HTML file: link previews (Messages, Slack, X) cache the image by URL, so an unchanged URL keeps showing the old picture.
 
 ## Rules
 
