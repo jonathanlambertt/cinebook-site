@@ -56,8 +56,8 @@ Run `pnpm typecheck` and `pnpm check` before declaring a task done.
   `SUPABASE_PUBLISHABLE_KEY`, the app's production Supabase project, read by the function at
   runtime.
 - The look comes from the app's `constants/theme.ts`: the Tailwind zinc ramp, Figtree (self-hosted with
-  `@fontsource-variable/figtree`, so visitors never contact Google), and the landing screen's vignette
-  (`.vignette` in `src/styles.css`). The site is dark only (`color-scheme: dark`, no `dark:` variants). The app
+  `@fontsource-variable/figtree`, so visitors never contact Google), and the app's splash screen
+  vignette (`.vignette` in `src/styles.css`). The site is dark only (`color-scheme: dark`, no `dark:` variants). The app
   has no accent color yet, so the site has none.
 - `PhoneFrame` draws the iPhone in CSS, sized in `cqw` (container width) so it scales. The screenshot is
   `public/screenshot.webp` (800 px wide, from a 1290×2796 capture); keep its aspect ratio in step with the

@@ -52,6 +52,17 @@ export function Support() {
 				us from the address on your account and we'll help you get back in.
 			</p>
 
+			<H2>Find friends</H2>
+			<p>
+				To see which of your contacts are on Cinebook, open the Activity tab,
+				tap the Find people button at the top, then Find friends from contacts.
+				Only a scrambled form of their email addresses leaves your phone. To
+				invite someone who isn't on Cinebook yet, tap Invite beside their name
+				to text them your profile link. If you'd rather people who have your
+				email in their contacts couldn't find you, go to Settings and turn off
+				Let contacts find me.
+			</p>
+
 			<H2>Notifications</H2>
 			<p>
 				Cinebook can tell you when someone follows you. To turn notifications on
