@@ -21,19 +21,20 @@ const SLIDES = [
  * of the container's width, so the bezel, corners and Dynamic Island keep their
  * proportions at any width. The Search screenshot sits in the flow and sizes the
  * screen; two movie screens are stacked over it and fade in and out in turn
- * (`.phone-slide` in styles.css). All three images share one aspect ratio.
+ * (`.phone-slide` in styles.css). The movie screens are cropped to the
+ * Search screenshot's aspect ratio.
  */
 export function PhoneFrame() {
 	return (
-		<div className="@container mx-auto w-full max-w-72 sm:max-w-80 md:max-w-[max(14rem,min(20rem,calc((100dvh-13rem)/2.107)))]">
+		<div className="@container mx-auto w-full max-w-72 sm:max-w-80 md:max-w-[max(14rem,min(20rem,calc((100dvh-13rem)/2.113)))]">
 			<div className="rounded-[14cqw] bg-zinc-900 p-[2.6cqw] shadow-2xl shadow-black/60 ring-1 ring-zinc-700">
 				<div className="relative overflow-hidden rounded-[11.4cqw] bg-black">
 					<img
 						src="/screenshot.webp"
 						width={800}
-						height={1734}
+						height={1740}
 						alt="Cinebook's Search screen, showing a grid of this week's popular movie posters"
-						className="block aspect-[1290/2796] h-auto w-full"
+						className="block aspect-[1206/2622] h-auto w-full"
 					/>
 					{CYCLE_SCREENS &&
 						SLIDES.map(({ src, alt }, i) => (
@@ -43,7 +44,7 @@ export function PhoneFrame() {
 								width={800}
 								height={1734}
 								alt={alt}
-								className={`phone-slide phone-slide-${i + 1} absolute inset-0 size-full`}
+								className={`phone-slide phone-slide-${i + 1} absolute inset-0 size-full object-cover`}
 							/>
 						))}
 					<div

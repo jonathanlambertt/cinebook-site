@@ -60,13 +60,13 @@ Run `pnpm typecheck` and `pnpm check` before declaring a task done.
   vignette (`.vignette` in `src/styles.css`). The site is dark only (`color-scheme: dark`, no `dark:` variants). The app
   has no accent color yet, so the site has none.
 - `PhoneFrame` draws the iPhone in CSS, sized in `cqw` (container width) so it scales. The screenshot is
-  `public/screenshot.webp` (800 px wide, from a 1290×2796 capture); keep its aspect ratio in step with the
-  `aspect-[1290/2796]` class if you replace it. Two movie screens (`public/movie-detail-{1,2}.webp`, same size)
+  `public/screenshot.webp` (800 px wide, from a 1206×2622 capture); keep its aspect ratio in step with the
+  `aspect-[1206/2622]` class if you replace it. Two movie screens (`public/movie-detail-{1,2}.webp`, from 1290×2796 captures, cropped to fit)
   can be stacked over it to crossfade in a CSS loop (`.phone-slide` in `src/styles.css`), switched by
   `CYCLE_SCREENS` in `PhoneFrame` (currently off, so only Search shows); the Search screenshot is the bottom
   layer and never fades, so the phone always starts on it. From `md` up the phone's width is capped by the
-  viewport height (the `2.107` is the frame's height/width ratio, `13rem` the footer plus page padding) so the
-  home page and its footer fit one laptop screen without scrolling; change the cap if either of those changes. `public/og.png` is the 1200×630 share image: the wordmark, the tagline, the App Store badge and the phone. To change it, render a temporary page built from the same components at 1200×630 in headless Chromium, and don't commit the page. Then bump the `?v=` on its `og:image` URL in every HTML file: link previews (Messages, Slack, X) cache the image by URL, so an unchanged URL keeps showing the old picture.
+  viewport height (the `2.113` is the frame's height/width ratio, `13rem` the footer plus page padding) so the
+  home page and its footer fit one laptop screen without scrolling; change the cap if either of those changes. `public/og.png` is the 1200×630 share image: the app icon and wordmark (`Logo`), the tagline, the App Store badge and the phone. To change it, render a temporary page built from the same components at 1200×630 in headless Chromium, and don't commit the page. Then bump the `?v=` on its `og:image` URL in every HTML file: link previews (Messages, Slack, X) cache the image by URL, so an unchanged URL keeps showing the old picture.
 
 ## Rules
 
